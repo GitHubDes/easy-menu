@@ -1,0 +1,9 @@
+{
+  "id": "easyMenu",
+  "name": "Easy Menu",
+  "version": "0.3.17",
+  "minAppVersion": "1.5.0",
+  "description": "Organise community-plugin context-menu contributions and inspect installed-plugin detection coverage.",
+  "author": "des",
+  "isDesktopOnly": false
+}

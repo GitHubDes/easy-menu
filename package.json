@@ -1,0 +1,17 @@
+{
+  "name": "easy-menu-obsidian",
+  "version": "0.3.17",
+  "private": true,
+  "description": "Obsidian community-plugin context-menu grouping plugin",
+  "author": "des",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node --check src/main.js && node -e \"const m=require('./manifest.json'); const v=require('./versions.json'); if(v[m.version]!==m.minAppVersion) process.exit(1); console.log('Source and manifest checks passed.');\"",
+    "build": "node build.mjs",
+    "test": "npm run check && npm run build"
+  }
+}
