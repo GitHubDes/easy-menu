@@ -1,0 +1,15 @@
+# Generated production entry point
+/main.js
+/styles.css
+
+# Dependencies and build output
+/node_modules/
+/dist/
+
+# Local Obsidian vault files
+/.obsidian/
+
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+.vscode/
