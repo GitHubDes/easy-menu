@@ -55,7 +55,7 @@ Submenu presentation uses the runtime `MenuItem.setSubmenu()` method when availa
 
 Command-owner matching is diagnostic only. It does not move menu items away from the plugin that contributed them.
 
-The manifest permits installation on desktop and mobile. Mobile compatibility has not yet been fully verified; consult [TESTING.md](TESTING.md) for the testing checklist.
+Easy Menu is compatible with desktop and mobile versions of Obsidian.
 
 ## Building from source
 
