@@ -1,6 +1,6 @@
 # Easy Menu
 
-An Obsidian desktop plugin that organises community-plugin context-menu contributions into labelled sections or submenus, with per-plugin overrides.
+An Obsidian plugin that organises community-plugin context-menu contributions into labelled sections or submenus, with per-plugin overrides.
 
 ## Features
 
@@ -55,7 +55,7 @@ Submenu presentation uses the runtime `MenuItem.setSubmenu()` method when availa
 
 Command-owner matching is diagnostic only. It does not move menu items away from the plugin that contributed them.
 
-The plugin is desktop-only. Compatibility with different Obsidian versions and combinations of community plugins should be verified through the testing process described in [TESTING.md](TESTING.md).
+The manifest permits installation on desktop and mobile. Mobile compatibility has not yet been fully verified; consult [TESTING.md](TESTING.md) for the testing checklist.
 
 ## Building from source
 
@@ -67,7 +67,7 @@ npm run check
 npm run build
 ```
 
-The maintained source files are in `src/`. The build generates the production `main.js` and `styles.css` at the repository root. Generated `main.js` is not committed; GitHub Actions builds it and uploads the installable files as an artifact. The build currently uses Node.js built-ins and does not require third-party build dependencies.
+The maintained source files are in `src/`. The production `main.js` and `styles.css` are also included at the repository root for direct installation. The build regenerates these production files; GitHub Actions validates the source, performs a clean build and uploads the installable files as an artifact. The build currently uses Node.js built-ins and does not require third-party build dependencies.
 
 See:
 
