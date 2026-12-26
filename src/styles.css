@@ -1,0 +1,8 @@
+/* easyMenu section headings: bold and underlined, with default text colour and size. */
+.menu-item.easy-menu-section-heading {
+  font-weight: 700;
+}
+
+.menu-item.easy-menu-section-heading .menu-item-title {
+  text-decoration: underline;
+}
