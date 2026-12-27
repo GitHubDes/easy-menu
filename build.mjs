@@ -1,15 +1,10 @@
-import { copyFile, mkdir, readFile, rm } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { copyFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const sourceDir = path.join(root, "src");
-const outputFiles = [
-  ["main.js", "main.js"],
-  ["styles.css", "styles.css"],
-];
-
 const manifest = JSON.parse(await readFile(path.join(root, "manifest.json"), "utf8"));
 const versions = JSON.parse(await readFile(path.join(root, "versions.json"), "utf8"));
 
@@ -20,17 +15,36 @@ if (versions[manifest.version] !== manifest.minAppVersion) {
   throw new Error("manifest.json and versions.json are inconsistent.");
 }
 
-for (const [sourceName, outputName] of outputFiles) {
-  const source = path.join(sourceDir, sourceName);
-  const output = path.join(root, outputName);
-  await copyFile(source, output);
+// Use a pinned Terser version so CI and local builds produce the same
+// minified production file from the maintained, readable source.
+const npm = process.platform === "win32" ? "npx.cmd" : "npx";
+const minify = spawnSync(npm, [
+  "--yes",
+  "terser@5.39.0",
+  path.join(sourceDir, "main.js"),
+  "--compress",
+  "--mangle",
+  "--format",
+  "comments=false",
+  "--output",
+  path.join(root, "main.js"),
+], { cwd: root, encoding: "utf8", stdio: "inherit" });
 
-  if (outputName.endsWith(".js")) {
-    const check = spawnSync(process.execPath, ["--check", output], { encoding: "utf8" });
-    if (check.status !== 0) {
-      throw new Error(`Generated ${outputName} failed syntax validation:\n${check.stderr}`);
-    }
-  }
+if (minify.error) throw minify.error;
+if (minify.status !== 0) {
+  throw new Error(`Terser failed with exit code ${minify.status}.`);
 }
 
-console.log(`Built ${manifest.name} ${manifest.version}.`);
+await copyFile(path.join(sourceDir, "styles.css"), path.join(root, "styles.css"));
+
+const check = spawnSync(process.execPath, ["--check", path.join(root, "main.js")], {
+  cwd: root,
+  encoding: "utf8",
+  stdio: "inherit",
+});
+if (check.error) throw check.error;
+if (check.status !== 0) {
+  throw new Error("Generated main.js failed syntax validation.");
+}
+
+console.log(`Built ${manifest.name} ${manifest.version} with Terser 5.39.0.`);
