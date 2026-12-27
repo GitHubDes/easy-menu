@@ -2,6 +2,18 @@
 
 An Obsidian plugin that organises community-plugin context-menu contributions into labelled sections or submenus, with per-plugin overrides.
 
+## Why use Easy Menu?
+
+As you install more Obsidian community plugins, their context-menu contributions can quickly become cluttered. Finding the command you want can mean scrolling through a long list of unrelated options.
+
+**Easy Menu brings order to the chaos.**
+
+It automatically groups menu entries by the plugin that provides them, making context menus easier to scan and navigate. Choose clearly labelled sections or compact submenus to suit your preference, while retaining the original commands and functionality of the contributing plugins.
+
+You can also decide how individual plugins are handled, leaving some untouched while organising others. Whether you use a handful of plugins or dozens, Easy Menu helps keep your right-click menus manageable.
+
+Easy Menu changes only how menu items are presented. The commands remain exactly as provided by their original plugins, with their functionality unchanged.
+
 ## Features
 
 - Group context-menu items by the community plugin that contributes them.
