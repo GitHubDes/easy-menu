@@ -28,7 +28,7 @@ const minify = spawnSync(npm, [
   "comments=false",
   "--output",
   path.join(root, "main.js"),
-], { cwd: root, encoding: "utf8", stdio: "inherit" });
+], { cwd: root, encoding: "utf8", stdio: "inherit", shell: process.platform === "win32" });
 
 if (minify.error) throw minify.error;
 if (minify.status !== 0) {
