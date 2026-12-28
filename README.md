@@ -33,7 +33,7 @@ Install Easy Menu from Obsidian's Community Plugins browser when it is available
 For manual installation, copy `main.js`, `manifest.json`, and `styles.css` from a GitHub Release into:
 
 ```text
-<Vault>/.obsidian/plugins/easyMenu/
+<Vault>/.obsidian/plugins/easy-menu/
 ```
 
 Restart or reload Obsidian, then enable **Easy Menu** under **Settings → Community plugins**.
