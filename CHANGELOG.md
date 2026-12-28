@@ -2,10 +2,16 @@
 
 All notable changes to Easy Menu are documented here. Versions follow semantic versioning.
 
+## [0.3.18] - Plugin ID correction
+
+- Changed the plugin ID from `easyMenu` to `easy-menu` to comply with Obsidian's current manifest ID requirements.
+- Updated the manual installation folder to `.obsidian/plugins/easy-menu/`.
+- No intended changes to menu behaviour or settings.
+
 ## [0.3.17] - Initial GitHub source baseline
 
 - Renamed the displayed plugin name to **Easy Menu**.
-- Retained the existing plugin ID (`easyMenu`) and installation folder to preserve existing installations and saved settings.
+- Retained the original plugin ID (`easyMenu`) at the time of this release.
 - No intended changes to menu behaviour or settings.
 
 ## [0.3.16]
