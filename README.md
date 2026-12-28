@@ -79,7 +79,7 @@ npm run check
 npm run build
 ```
 
-The maintained source files are in `src/`. The production `main.js` and `styles.css` are also included at the repository root for direct installation. The build regenerates these production files; GitHub Actions validates the source, performs a clean build and uploads the installable files as an artifact. The build currently uses Node.js built-ins and does not require third-party build dependencies.
+The maintained source files are in `src/`. The production `main.js` and `styles.css` are also included at the repository root for direct installation. The build regenerates these production files; GitHub Actions validates the source, performs a clean build and uploads the installable files as an artifact. The build uses Terser 5.39.0, invoked through npx, to generate the minified production JavaScript file. Terser is downloaded automatically when required.
 
 See:
 
